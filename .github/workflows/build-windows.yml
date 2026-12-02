@@ -1,4 +1,4 @@
-name: Build BOB (Windows VST3)
+name: Build Monty (Windows VST3)
 
 on:
   push:
@@ -15,22 +15,22 @@ jobs:
         run: cmake -B build -A x64 -DCMAKE_BUILD_TYPE=Release
 
       - name: Build DSP tests
-        run: cmake --build build --config Release --target BobDspTests
+        run: cmake --build build --config Release --target MontyDspTests
 
       - name: Run DSP tests (synthetic signals)
-        run: .\build\Release\BobDspTests.exe
+        run: .\build\Release\MontyDspTests.exe
 
       - name: Build VST3 + Standalone
-        run: cmake --build build --config Release --target BOB_VST3 BOB_Standalone --parallel
+        run: cmake --build build --config Release --target Monty_VST3 Monty_Standalone --parallel
 
       - name: Upload VST3
         uses: actions/upload-artifact@v5
         with:
-          name: BOB-VST3-Windows-x64
-          path: build/BOB_artefacts/Release/VST3/BOB.vst3
+          name: Monty-VST3-Windows-x64
+          path: build/Monty_artefacts/Release/VST3/Monty.vst3
 
       - name: Upload Standalone
         uses: actions/upload-artifact@v5
         with:
-          name: BOB-Standalone-Windows-x64
-          path: build/BOB_artefacts/Release/Standalone/BOB.exe
+          name: Monty-Standalone-Windows-x64
+          path: build/Monty_artefacts/Release/Standalone/Monty.exe
