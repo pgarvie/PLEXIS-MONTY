@@ -1,0 +1,36 @@
+name: Build BOB (Windows VST3)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Configure (CMake, x64)
+        run: cmake -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build DSP tests
+        run: cmake --build build --config Release --target BobDspTests
+
+      - name: Run DSP tests (synthetic signals)
+        run: .\build\Release\BobDspTests.exe
+
+      - name: Build VST3 + Standalone
+        run: cmake --build build --config Release --target BOB_VST3 BOB_Standalone --parallel
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v5
+        with:
+          name: BOB-VST3-Windows-x64
+          path: build/BOB_artefacts/Release/VST3/BOB.vst3
+
+      - name: Upload Standalone
+        uses: actions/upload-artifact@v5
+        with:
+          name: BOB-Standalone-Windows-x64
+          path: build/BOB_artefacts/Release/Standalone/BOB.exe
